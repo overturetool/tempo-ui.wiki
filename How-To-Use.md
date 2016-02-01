@@ -34,20 +34,22 @@ At this point, you should be able to `mvn compile`.
 
 Step 1: Building the Model API
 ---
-The first step of actual UI development is building an API for the UI to interact with the model. The `ModelAPI` (or whatever else you want to call it) is a handwritten static Java class that exposes the VDM model operations that we want to trigger from the UI. This class is handwritten for two reasons:
+The first step of actual UI development is building an API for the UI to interact with the model. The role of the Model API is to expose model functionality to the UI. We can provide an API for an existing model or define the API upfront and develop the model later. The latter option works well when developing the UI and model in parallel, provided everyone agrees on the API.
+
+The `ModelAPI` (or whatever else we want to call it) is a handwritten mostly static Java class that exposes the VDM model operations that we want to trigger from the UI. This class is handwritten for two reasons:
 * we only want to expose a subset of operation
 * we may need to do encoding values from the UI into VDM values
 
-In the future, we would like to generate this class from a configuration and automate the encoding. But for now, it's manual. To expose a VDM operation named `food`, use something like:
+In the future, we would like to generate this class from a configuration and automate the encoding. But for now, it's manual. To expose a VDM operation named `foo`, use something like:
 ```
 public static void foo(RemoteInterpreter ri) throws Exception {
   interpreter.execute(ROOT_NAME + ".bar()");
 }
 ```
 
-As you can see, the `ModelAPI` and VDM names don't have to match. Also, the `ModelAPI` methods are all static and the class itself has a static reference to the `interpreter` that is being controlled with the UI. The methods must be static in order to be accessed from the UI. The interpreter reference is needed to execute the commands.
+As you can see, the `ModelAPI` and VDM names don't have to match. Also, the `ModelAPI` methods are all static and the class itself has a static reference to the `interpreter` that is being controlled with the UI. The methods must be static in order to be accessed from the UI. The interpreter reference is needed to execute the VDM operations.
 
-The VDM model itself has no restrictions but we will need to store the names of any VDM objects we want to call operations on. The easiest thing to do is to only cal operations on the top-level VDM object -- what roughly corresponds to the entry point. The name of this object can then be easily stored in a constant. Also, remember that there is no checking on the VDM strings you submit to the interpreter so be careful.
+The VDM model itself has no static class restrictions but we will need to store the names of any VDM objects we want to call operations on. The easiest thing to do is to only cal operations on the top-level VDM object -- what roughly corresponds to the entry point. The name of this object can then be easily stored in a constant. Also, remember that there is no checking on the VDM strings that we submit to the interpreter so be careful.
 
 
 Step 2: Building the UI Data Model
