@@ -1,9 +1,12 @@
 This guide provides step-by-step instructions for building a new Tempo UI. Refer to the
 `example` folder in the main repo to follow along. 
 
+This guide assumes basic knowledge of [DukeScript](https://dukescript.com/) and the Remote Control feature described in Section 15.2 of the Overture User Guide.
+
+
 Step 0: Bootstrap
 ---
-A TempoUI is essentially a [DukeScript](https://dukescript.com/) project with some additional code to extend the bindings towards VDM. Speaking of which, the DukeScript documentation is a valuable resource for TempoUIs.
+A TempoUI is essentially a DukeScript project with some additional code to extend the bindings towards VDM. Speaking of which, the DukeScript documentation is a valuable resource for TempoUIs.
 
 To create an initial UI project, we use Maven archetypes (see https://github.com/dukescript/maven-archetypes):
 ```
@@ -31,22 +34,27 @@ At this point, you should be able to `mvn compile`.
 
 Step 1: Building the Model API
 ---
-The first step of actual UI development is building an API for the UI to interact with the model. The `ModelAPI` (or whatever else you want to call it) is a handwritten Java class that exposes the VDM model operations that we want to trigger from the UI. This class is handwritten for two reasons:
+The first step of actual UI development is building an API for the UI to interact with the model. The `ModelAPI` (or whatever else you want to call it) is a handwritten static Java class that exposes the VDM model operations that we want to trigger from the UI. This class is handwritten for two reasons:
 * we only want to expose a subset of operation
 * we may need to do encoding values from the UI into VDM values
 
-In the future, we would like to generate this class from a configuration and automate the encoding. But for now, it's manual. To expose a given VDM operation, use something like:
+In the future, we would like to generate this class from a configuration and automate the encoding. But for now, it's manual. To expose a VDM operation named `food`, use something like:
+```
+public static void foo(RemoteInterpreter ri) throws Exception {
+  interpreter.execute(ROOT_NAME + ".bar()");
+}
 ```
 
-```
+As you can see, the `ModelAPI` and VDM names don't have to match. Also, the `ModelAPI` methods are all static and the class itself has a static reference to the `interpreter` that is being controlled with the UI. The methods must be static in order to be accessed from the UI. The interpreter reference is needed to execute the commands.
 
-The `ModelAPI` is a Java class that exposes operations of the VDM model to the UI. These exposed operations
-can then be bound to UI events so that they are triggered when the event occurs. 
+The VDM model itself has no restrictions but we will need to store the names of any VDM objects we want to call operations on. The easiest thing to do is to only cal operations on the top-level VDM object -- what roughly corresponds to the entry point. The name of this object can then be easily stored in a constant. Also, remember that there is no checking on the VDM strings you submit to the interpreter so be careful.
 
-This class must be handwritten since we do not want all operations to be visible to the UI. In addition, we may want to perform some manual encoding of data (for example, to build VDM records).
 
-Step 2: Building the DataModel
+Step 2: Building the UI Data Model
 ---
+Once we have the `ModelAPI` in place, we can build the Data Model for the UI. This is a Java class that DukeScript binds to the UI using the [Knockout](http://knockoutjs.com/) library. This class is typically called `DataModel` but should **never** be confused with the VDM model. We'll refer to it as `UiDataModel` to help disambiguate.
+
+The `UiDataModel`
 
 Step 3: Putting it all together
 ---
