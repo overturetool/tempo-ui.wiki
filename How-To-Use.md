@@ -15,6 +15,18 @@ mvn archetype:generate
 
 This will create a root folder for your project with 2 modules: `client` and `js`. We ignore `js`. You can rename the modules however but we will leave them as is.
 
+Now, add TempoUI as a dependency to the `client/pom.xml`:
+
+```
+<dependency>
+  <groupId>org.overturetool</groupId>
+  <artifactId>tempoui</artifactId>
+  <version>1.0-SNAPSHOT</version>
+</dependency> 
+```
+
+At this point, you should be able to `mvn compile`.
+
 
 
 Step 1: Building the Model API
