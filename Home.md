@@ -1,3 +1,3 @@
 Welcome to the tempo-ui wiki!
 
-[[Guidelines for Developing Tempo UIs]]
+We are just getting started. Everything is under construction.
