@@ -29,7 +29,7 @@ TempoUI is not currently released so we need to check it out and install with
 it maven.  Once this done, we should be able to `mvn compile` the project.
 
 
-To help develop TempoUIs, we have published some guidelines.
+To help develop TempoUIs, we have published some [[Development Guidelines]].
 
 Once the TempoUI is built, it can be used by launching the VDM model
 with the remote control class developed in the UI project.
