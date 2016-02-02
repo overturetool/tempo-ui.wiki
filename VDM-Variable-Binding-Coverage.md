@@ -1,21 +1,19 @@
-This page tracks the types of VDM variables that can be bound to the UI. Support for additional variables is added
+This page lists the types of VDM variables that can be bound to the UI. Support for additional variables is added
 in the `changedValue` method of the `UiBindListener`.
 
-Currently Supported Types:
-* int
-* real
-* bool
-* String (seq of char)
-
-Will Support:
-* sequence
-* set
-* map (hopefully)
-
-Not planned for support:
-* tuples
-* records
-* class types
+* Currently Supported:
+ * int
+ * real
+ * bool
+ * String (seq of char)
+* Will Support:
+ * sequence
+ * set
+ * map (hopefully)
+* Do not plan to support:
+ * tuples
+ * records
+ * class types
 
 The reason for not supporting tuples and records is that they have no direct equivalent in Java. In general, we think it is better to keep the relation between VDM variables and UI properties as clean as possible. We also feel that these types, while useful, are not essential for providing UI features.
 
