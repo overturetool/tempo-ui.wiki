@@ -11,7 +11,7 @@ mvn archetype:generate
     -DarchetypeVersion=0.9
 ```
 
-This will create a root folder for the project with 2 modules: `client` and `js`. Client holds the Java code for the UI. We mostly `js`. 
+This will create a root folder for the project with 2 modules: `client` and `js`. Client holds the Java code for the UI (we mostly ignore `js`). 
 The `client` module contains demo code from the DukeScript archetype. It can either be used as a starting point or deleted. We recommend
 creating a folder for the VDM model and storing it together with the UI code.
 
