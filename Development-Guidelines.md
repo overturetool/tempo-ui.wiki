@@ -4,34 +4,6 @@ This guide provides instructions for building a new Tempo UI. Refer to the
 This guide assumes basic knowledge of [DukeScript](https://dukescript.com/) and the Remote Control feature described in Section 15.2 of the Overture User Guide.
 
 
-Step 0: Bootstrap
----
-A TempoUI is essentially a DukeScript project with some additional code to extend the bindings towards VDM. Speaking of which, the DukeScript documentation is a valuable resource for TempoUIs.
-
-To create an initial UI project, we use Maven archetypes (see https://github.com/dukescript/maven-archetypes):
-```
-mvn archetype:generate 
-    -DarchetypeGroupId=com.dukescript.archetype
-    -DarchetypeArtifactId=knockout4j-archetype 
-    -DarchetypeVersion=0.9
-```
-
-This will create a root folder for your project with 2 modules: `client` and `js`. We ignore `js`. You can rename the modules however but we will leave them as is. The `client` model will some demo code from the DukeScript archetype. You can either use it as a starting point or delete it.
-
-Now, add TempoUI as a dependency to the `client/pom.xml`:
-
-```
-<dependency>
-  <groupId>org.overturetool</groupId>
-  <artifactId>tempoui</artifactId>
-  <version>1.0-SNAPSHOT</version>
-</dependency> 
-```
-
-At this point, you should be able to `mvn compile`.
-
-
-
 Step 1: Building the Model API
 ---
 The first step of actual UI development is building an API for the UI to interact with the model. The role of the Model API is to expose model functionality to the UI. We can provide an API for an existing model or define the API upfront and develop the model later. The latter option works well when developing the UI and model in parallel, provided everyone agrees on the API.
