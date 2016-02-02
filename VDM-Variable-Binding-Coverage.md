@@ -14,8 +14,9 @@ in the `changedValue` method of the `UiBindListener`.
  * tuples
  * records
  * class types
+ * tokens (undecided)
 
-The reason for not supporting tuples and records is that they have no direct equivalent in Java. In general, we think it is better to keep the relation between VDM variables and UI properties as clean as possible. We also feel that these types, while useful, are not essential for providing UI features.
+The reason for not supporting tuples and records is that they have no direct equivalent in Java. In general, we think it is better to keep the relation between VDM variables and UI properties as clean as possible. We also feel that these types, while useful, are not essential for providing UI features. We are undecided on support for tokens. They map reasonably well to strings but there is a lot of annoying coding and decoding.
 
 Classes are not supported because they would require the user to build the model class hierarchy on the UI side and that foils the goal of fast UI development. It also introduces a lot of headaches. Code generation of VDM classes may be an interesting avenue to address this.
 
