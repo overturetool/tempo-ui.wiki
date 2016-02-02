@@ -80,9 +80,9 @@ For more about Data Models see https://dukescript.com/getting_started.html.
 
 Step 3: Binding the HTML5 UI
 ---
-Tempo UIs are built with HTML5 and JavaScript. We can use any standard HTML5 technology when building the UI.
+Tempo UIs are built with HTML5 and JavaScript. We will not discuss how to build the UI except to say that we can use any standard HTML5 technology when building the UI. In addition, the UI can be designed and developed independently from the model.
 
-The Maven archetype will have created a file `src/main/webapp/pages/index.html`. This is the page that is loaded in the browser when the model is launched (see below).
+For connecting the UI to model, the Maven archetype will have created a file `src/main/webapp/pages/index.html`. This is the page that is loaded in the browser when the model is launched (see Step 5). The UI must start from this page.
 
 The HTML5 UI elements are bound to the `UiDataModel` properties using Knowckout. Refer to the Knockout documentation (http://knockoutjs.com/documentation/introduction.html) for information on what kinds of bindings are available.
 
@@ -133,3 +133,12 @@ public static void onPageLoad() throws Exception {
   la.apply();
 }
 ```
+
+Step 5: Launching
+---
+Launching TempoUIs is very simple. Simply launch the VDM model with a remote control class. This can be done in the Overture IDE or the command line (it should also work for VDMJ but is not officially supported).
+
+The remote control class is the one we have built in Step 4.
+
+One tip worth mentioning: It's possible to launch and debug the remote controlled model from within an IDE by running the overture interpreter project (main class `org.interpreter.VDMJ`) with the following arguments:
+`-vdm[sl|pp|rt] -i /path/to/model/sources -remote fully.qualified.RemoteControlClass`. This has been tested with Eclipse and IntelliJ. 
