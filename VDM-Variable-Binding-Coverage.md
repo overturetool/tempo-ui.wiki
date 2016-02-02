@@ -1,5 +1,5 @@
 This page tracks the types of VDM variables that can be bound to the UI. Support for additional variables is added
-in the `changedValue` of the `UiBindListener.
+in the `changedValue` method of the `UiBindListener`.
 
 Currently Supported Types:
 * int
