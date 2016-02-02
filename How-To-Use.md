@@ -139,6 +139,7 @@ Step 5: Launching
 Launching TempoUIs is very simple. Simply launch the VDM model with a remote control class. This can be done in the Overture IDE or the command line (it should also work for VDMJ but that is not officially supported). The remote control class is the one we have built in Step 4.
 
 The UI we showed in Step 3 would like this:
+
 ![](howtouse-ui.png)
 
 Final tip: It's possible to launch and debug the remote controlled model from within a Java IDE by running the overture interpreter project (main class `org.interpreter.VDMJ`) with the following arguments:
