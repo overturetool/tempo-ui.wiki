@@ -62,7 +62,7 @@ The `UiDataModel` is defined through annotations and code generation provided by
 For example, the following snippet defines a basic `UiDataModel` with a single property (`ok`).
 
 ```java
-@Model(className = "VdmData", properties = {
+@Model(className = "VdmData", targetId="",properties = {
         @Property(name = "ok", type = boolean.class),
 })
 final class UiModelData {
@@ -80,8 +80,32 @@ static void foo(VdmData vdm) throws Exception {
 For more about Data Models see https://dukescript.com/getting_started.html.
 
 
-Step 3: Building the RemoteController
+Step 3: Building the Remote Controller
 ---
-In regular DukeScript applications, the application logic is a "plain" Java application. In the TempoUI, the application log is a VDM Model wrapped in a Remote Control class, as described in section 14 controller
+In regular DukeScript applications, the application logic is a "plain" Java application. In the TempoUI, the application log is a VDM Model wrapped in a Remote Control class, as described in section 15.2 of the Overture user guide.
 
-pure 
+A Remote Controller for a TempoUI is similar to any other Remote Control class but it has a few caveats. TempoUI provides a starting controller --`TempoRemoteControl` that we can subclass. This class takes care of loading the interpreter and launching the browser-based UI. 
+
+This class is also responsible for connecting the connecting the VDM Model and the `UiDataModel. This *must* be done in a static method.
+
+Therefore, to build a Remote Controller for a UI, we subclass `TempoRemoteControl` and implement a public static void method called `onPageLoad()`. This method handles the final stages of connecting the UI to the the VDM model.
+
+```java
+public static void onPageLoad() throws Exception {
+    // Create and bind DukeScript Data Model
+    VdmData uiData = new VdmData();
+    uiData.applyBindings();
+
+    // Build and execute entry point
+    String root = "plant";
+    String rootConstructor = "new Plant()";
+    interpreter.create(root, rootConstructor);
+    Value v = interpreter.valueExecute(root);
+
+    // Attach listeners to UI properties to VDM variables
+    List<ListenerAttacher.VarBindInfo> vars = new ArrayList<>(1);
+    vars.add(ListenerAttacher.VarBindInfo.create("ok", new ABooleanBasicType()));
+    ListenerAttacher la = new ListenerAttacher(v, vars, uiData);
+
+}
+```
