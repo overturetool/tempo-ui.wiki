@@ -1,4 +1,4 @@
-This guide provides step-by-step instructions for building a new Tempo UI. Refer to the
+This guide provides instructions for building a new Tempo UI. Refer to the
 `example` folder in the main repo to follow along. 
 
 This guide assumes basic knowledge of [DukeScript](https://dukescript.com/) and the Remote Control feature described in Section 15.2 of the Overture User Guide.
@@ -76,36 +76,60 @@ static void foo(VdmData vdm) throws Exception {
   ModelAPI.foo();
 }
 ```
-
 For more about Data Models see https://dukescript.com/getting_started.html.
 
+Step 3: Binding the HTML5 UI
+---
+Tempo UIs are built with HTML5 and JavaScript. We can use any standard HTML5 technology when building the UI.
 
-Step 3: Building the Remote Controller
+The Maven archetype will have created a file `src/main/webapp/pages/index.html`. This is the page that is loaded in the browser when the model is launched (see below).
+
+The HTML5 UI elements are bound to the `UiDataModel` properties using Knowckout. Refer to the Knockout documentation (http://knockoutjs.com/documentation/introduction.html) for information on what kinds of bindings are available.
+
+As an example, here is a trivial HTML snippet that binds a status message to the `ok` property:
+```html
+<p>
+  Status is: <em data-bind="if: ok"style="color:green">Ok</em>  <em data-bind="if: !ok"style="color:red">Not Ok</em>
+</p>
+```
+
+Step 4: Building the Remote Controller
 ---
 In regular DukeScript applications, the application logic is a "plain" Java application. In the TempoUI, the application log is a VDM Model wrapped in a Remote Control class, as described in section 15.2 of the Overture user guide.
 
-A Remote Controller for a TempoUI is similar to any other Remote Control class but it has a few caveats. TempoUI provides a starting controller --`TempoRemoteControl` that we can subclass. This class takes care of loading the interpreter and launching the browser-based UI. 
+A Remote Controller for a TempoUI is similar to any other Remote Control class but it has a few caveats. TempoUI provides a starting controller --`TempoRemoteControl` -- that we can subclass. This class takes care of loading the interpreter and launching the browser-based UI. 
 
 This class is also responsible for connecting the connecting the VDM Model and the `UiDataModel. This *must* be done in a static method.
 
 Therefore, to build a Remote Controller for a UI, we subclass `TempoRemoteControl` and implement a public static void method called `onPageLoad()`. This method handles the final stages of connecting the UI to the the VDM model.
 
+Broadly speaking, `onPageLoad` must do the following:
+* initialise the `UiDataModel`
+* acquire a reference to the root (or top-level) value of the VDM model from the interpreter
+* construct a list of model variables to be monitor
+* attach listeners to those variables (TempoUI provides a class that does this).
+
+
+The snippet below shows a sample method. 
+
 ```java
 public static void onPageLoad() throws Exception {
-    // Create and bind DukeScript Data Model
-    VdmData uiData = new VdmData();
-    uiData.applyBindings();
+  // Create  UiDataModel and bind it to the UI
+  VdmData uiData = new VdmData();
+  uiData.applyBindings();
 
-    // Build and execute entry point
-    String root = "plant";
-    String rootConstructor = "new Plant()";
-    interpreter.create(root, rootConstructor);
-    Value v = interpreter.valueExecute(root);
+  // Acquire top-level value
+  String root = "foo";
+  String rootConstructor = "new Foo()";
+  interpreter.create(root, rootConstructor);
+  Value v = interpreter.valueExecute(root);
+ 
+  // Create list of VDM variables to bind
+  List<ListenerAttacher.VarBindInfo> vars = new ArrayList<>(1);
+  vars.add(ListenerAttacher.VarBindInfo.create("ok", new ABooleanBasicType()));
 
-    // Attach listeners to UI properties to VDM variables
-    List<ListenerAttacher.VarBindInfo> vars = new ArrayList<>(1);
-    vars.add(ListenerAttacher.VarBindInfo.create("ok", new ABooleanBasicType()));
-    ListenerAttacher la = new ListenerAttacher(v, vars, uiData);
-
+  // Attach listener to notify UiDataModel of variable changes
+  ListenerAttacher la = new ListenerAttacher(v, vars, uiData);
+  la.apply();
 }
 ```
