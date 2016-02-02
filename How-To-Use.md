@@ -41,7 +41,8 @@ The `ModelAPI` (or whatever else we want to call it) is a handwritten mostly sta
 * we may need to do encoding values from the UI into VDM values
 
 In the future, we would like to generate this class from a configuration and automate the encoding. But for now, it's manual. To expose a VDM operation named `foo`, use something like:
-```
+
+```java
 public static void foo(RemoteInterpreter ri) throws Exception {
   interpreter.execute(ROOT_NAME + ".bar()");
 }
@@ -54,9 +55,33 @@ The VDM model itself has no static class restrictions but we will need to store 
 
 Step 2: Building the UI Data Model
 ---
-Once we have the `ModelAPI` in place, we can build the Data Model for the UI. This is a Java class that DukeScript binds to the UI using the [Knockout](http://knockoutjs.com/) library. This class is typically called `DataModel` but should **never** be confused with the VDM model. We'll refer to it as `UiDataModel` to help disambiguate.
+Once we have the `ModelAPI` in place, we can build the Data Model for the UI. This is a Java class that DukeScript binds to the UI using the [Knockout](http://knockoutjs.com/) library. This class is typically called `DataModel` but should **never** be confused with the VDM model. We'll refer to it as `UiDataModel` to help disambiguate. 
 
-The `UiDataModel`
+The `UiDataModel` is defined through annotations and code generation provided by DukeScript. When defining the `UiDataModel`, we need to use operations from the `ModelAPI` and also declare properties to hold any VDM variables that we want to bind to the UI.
 
-Step 3: Putting it all together
+For example, the following snippet defines a basic `UiDataModel` with a single property (`ok`).
+
+```java
+@Model(className = "VdmData", properties = {
+        @Property(name = "ok", type = boolean.class),
+})
+final class UiModelData {
+}
+```
+
+In order to expose methods, we use the `@Function annotation`. The annotated method **must** be static. The generated data class (`VdmData`) is always passed as a parameter 
+```java
+@Function
+static void foo(VdmData vdm) throws Exception {
+  ModelAPI.foo();
+}
+```
+
+For more about Data Models see https://dukescript.com/getting_started.html.
+
+
+Step 3: Building the RemoteController
 ---
+In regular DukeScript applications, the application logic is a "plain" Java application. In the TempoUI, the application log is a VDM Model wrapped in a Remote Control class, as described in section 14 controller
+
+pure 
