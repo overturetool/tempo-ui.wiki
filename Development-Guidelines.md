@@ -72,7 +72,7 @@ When launched, this UI would look something like:
 
 Step 4: Building the Remote Controller
 ---
-In regular DukeScript applications, the application logic is a "plain" Java application. In the TempoUI, the application log is a VDM Model wrapped in a Remote Control class, as described in section 15.2 of the Overture user guide.  Each TempoUI project must provide its own Remote Control class that subclasses
+In regular DukeScript applications, the application logic is a "plain" Java application. In the TempoUI, the application logic is a VDM Model wrapped in a Remote Control class, as described in section 15.2 of the Overture user guide.  Each TempoUI project must provide its own Remote Control class that subclasses
 `TempoRemoteControl`.
 
 The remote control class is also responsible for connecting the connecting the
