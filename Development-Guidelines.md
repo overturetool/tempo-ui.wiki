@@ -91,6 +91,9 @@ The snippet below shows a sample method.
 
 ```java
 public static void onPageLoad() throws Exception {
+  // Connect UI to Model Interpreter
+  ModelAPI.setInterpreter(interpreter);
+
   // Create  UiDataModel and bind it to the UI
   VdmData uiData = new VdmData();
   uiData.applyBindings();
