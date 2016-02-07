@@ -14,3 +14,7 @@ the computed property.
 Working with tokens / quotes
 ----
 Developing encode and decode functions. Always use token internals. For quotes, always use the `< >`wrappers.
+
+Debugging the UI 
+---
+Launch the interpreter Overture project. Add jar as dependency. Add UI project as source.
